@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4efec">
+<meta name="description" content="لعبة جرسون في قهوة بلدي: الزبون يطلب وانت تجيب قبل ما يزهق.">
+<title>قهوة الناصية — لعبة الجرسون</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="ahwa-page">
+    <header class="ahwa-head">
+        <h1>قهوة الناصية</h1>
+        <p class="ahwa-fact">عشرة زبائن، وردية واحدة</p>
+        <p class="ahwa-intro">الزبون يقعد، فقاعة طلبه تطلع فوق دماغه، وانت تجيب قبل ما يزهق. خدم عشرة زبائن قبل ما تلاتة يزعلوا ويمشوا.</p>
+    </header>
+
+    <section class="ahwa-game" aria-label="لعبة قهوة الناصية">
+        <div class="ahwa-hud" aria-live="polite">
+            <div class="ahwa-hud-item">
+                <span id="hud-star" aria-hidden="true"></span>
+                <b id="hud-stars">٠</b>
+                <span>نجوم</span>
+            </div>
+            <div class="ahwa-hud-item">
+                <b><span id="hud-served">٠</span>/<span id="hud-target">١٠</span></b>
+                <span>زبون</span>
+            </div>
+            <div class="ahwa-hud-item ahwa-hud-angry">
+                <span class="ahwa-faces" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>زعلوا</span>
+            </div>
+        </div>
+
+        <div class="ahwa-stage" id="stage">
+            <div id="backdrop"></div>
+            <div class="ahwa-seat ahwa-seat-0" data-seat="0"></div>
+            <div class="ahwa-seat ahwa-seat-1" data-seat="1"></div>
+            <div class="ahwa-seat ahwa-seat-2" data-seat="2"></div>
+
+            <div class="ahwa-overlay" id="ov-intro">
+                <p class="ahwa-kicker">قهوة الناصية</p>
+                <h2 class="ahwa-overlay-title">انت الجرسون</h2>
+                <p class="ahwa-lead">الزبون يقعد ويطلب، وانت تجيب الطلب قبل ما يزهق.</p>
+                <ol class="ahwa-steps">
+                    <li>دوس على المشروب اللي تحت.</li>
+                    <li>دوس على الزبون اللي طالبه.</li>
+                    <li>خدم ١٠ زبائن قبل ما ٣ يزعلوا ويمشوا.</li>
+                </ol>
+                <button type="button" class="ahwa-btn ahwa-btn-main" id="btn-start">افتح الوردية</button>
+            </div>
+
+            <div class="ahwa-overlay" id="ov-win" hidden>
+                <p class="ahwa-kicker">آخر الزبون</p>
+                <h2 class="ahwa-overlay-title">قفلت الوردية</h2>
+                <div class="ahwa-rating" id="win-stars"></div>
+                <p class="ahwa-lead" id="win-line"></p>
+                <button type="button" class="ahwa-btn ahwa-btn-main" id="btn-again">العب تاني</button>
+            </div>
+
+            <div class="ahwa-overlay" id="ov-lose" hidden>
+                <p class="ahwa-kicker">الوردية اتلغت</p>
+                <h2 class="ahwa-overlay-title">٣ زبائن مشيوا</h2>
+                <p class="ahwa-lead" id="lose-line"></p>
+                <button type="button" class="ahwa-btn ahwa-btn-main" id="btn-retry">جرّب تاني</button>
+            </div>
+        </div>
+
+        <div class="ahwa-tray" id="tray" role="group" aria-label="المشروبات"></div>
+        <p class="ahwa-hint" id="hint" role="status">اختار مشروب</p>
+    </section>
+
+    <p class="ahwa-close">اللعبة بتشتغل من المتصفح على الموبايل، مفيش حساب ولا تحميل. النجوم بتتحسب في الوردية اللي بتلعبها بس.</p>
+</main>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
